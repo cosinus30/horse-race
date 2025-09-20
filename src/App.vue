@@ -24,6 +24,7 @@ const currentRound = computed(() => store.state.currentRound)
       :title="`Selected Horses for Round ${currentRound}`"
       :columns="5"
     />
+    <RaceTrack v-if="isRacing || (raceResults.length > 0 && raceProgress > 0)" />
   </main>
 </template>
 
