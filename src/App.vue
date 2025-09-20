@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import GameControls from './components/GameControls.vue'
 import GameHeader from './components/GameHeader.vue'
+import HorseGrid from './components/HorseGrid.vue'
 const store = useStore<RaceState>()
 
 // Computed properties from store
@@ -16,6 +17,13 @@ const currentRound = computed(() => store.state.currentRound)
 
 <template>
     <GameControls />
+    <HorseGrid v-if="!gameStarted" :horses="allHorses" title="All Horses (20 Total)" :columns="5" />
+    <HorseGrid
+      v-if="gameStarted && selectedHorses.length > 0 && !isRacing && raceResults.length === 0"
+      :horses="selectedHorses"
+      :title="`Selected Horses for Round ${currentRound}`"
+      :columns="5"
+    />
   </main>
 </template>
 
