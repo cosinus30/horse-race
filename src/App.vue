@@ -1,19 +1,21 @@
 <script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
-import TheWelcome from './components/TheWelcome.vue'
+import GameControls from './components/GameControls.vue'
+import GameHeader from './components/GameHeader.vue'
+const store = useStore<RaceState>()
+
+// Computed properties from store
+const allHorses = computed(() => store.state.allHorses)
+const gameStarted = computed(() => store.state.gameStarted)
+const selectedHorses = computed(() => store.state.selectedHorses)
+const raceResults = computed(() => store.state.raceResults)
+const roundResults = computed(() => store.state.roundResults)
+const isRacing = computed(() => store.state.isRacing)
+const raceProgress = computed(() => store.state.raceProgress)
+const currentRound = computed(() => store.state.currentRound)
 </script>
 
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="./assets/logo.svg" width="125" height="125" />
-
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
-    </div>
-  </header>
-
-  <main>
-    <TheWelcome />
+    <GameControls />
   </main>
 </template>
 
